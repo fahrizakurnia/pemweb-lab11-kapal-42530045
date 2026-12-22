@@ -7,8 +7,11 @@
 - **Semester:** 3   
 Kredit & Sumber URL aset gambar
 Ship-player.png: https://www.flaticon.com/free-icon/battleship_6175144
+
 explossion.png: https://www.flaticon.com/free-icon/explosion_8019724
+
 splash.png: https://www.flaticon.com/free-icon/water-splash_12367258
+
 ## Deskripsi Game & Fitur Utama
 
 **Tactical Naval Combat** adalah permainan pertempuran kapal laut berbasis peramban melawan Bot AI di atas dua peta lautan berukuran 8×8 petak (64 sel per papan).
