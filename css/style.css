@@ -1,0 +1,311 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(circle at top, #172554 0%, #0f172a 55%, #020617 100%);
+  color: #f8fafc;
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.game-header h1 {
+  letter-spacing: 0.08em;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.status-badge {
+  display: inline-block;
+  background: #0284c7;
+  color: #f8fafc;
+  padding: 7px 18px;
+  border-radius: 999px;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.25s ease;
+}
+
+.status-badge.status-bot {
+  background: #d97706;
+}
+
+.status-badge.status-end {
+  background: #475569;
+}
+
+.arena-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+
+.board-panel {
+  background: rgba(30, 41, 59, 0.92);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.panel-top h2 {
+  font-size: 1.05rem;
+}
+
+/* Matriks Lautan 8x8 */
+.ocean-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 44px);
+  grid-template-rows: repeat(8, 44px);
+  gap: 4px;
+  background: #0c4a6e;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #0369a1;
+}
+
+.cell {
+  background: #0284c7;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s ease, transform 0.12s ease;
+}
+
+#board-player .cell {
+  cursor: default;
+}
+
+#board-bot .cell:hover {
+  background: #38bdf8;
+  transform: scale(1.04);
+}
+
+.cell img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.cell-ship {
+  background: #0369a1;
+}
+
+.cell-hit {
+  background: #dc2626 !important;
+  animation: popHit 0.25s ease;
+}
+
+.cell-miss {
+  background: #334155 !important;
+  cursor: default;
+}
+
+#board-bot .cell-hit:hover,
+#board-bot .cell-miss:hover {
+  transform: none;
+  cursor: not-allowed;
+}
+
+@keyframes popHit {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Indikator Status Armada (Lab Challenge #3) */
+.fleet-status {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.fleet-item {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #e2e8f0;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.fleet-item-size {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.fleet-item.sunk {
+  text-decoration: line-through;
+  opacity: 0.5;
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+/* Statistik, Kontrol & Log */
+.control-section {
+  max-width: 840px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  background: rgba(30, 41, 59, 0.92);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.stat-card strong {
+  font-size: 1.2rem;
+  color: #38bdf8;
+}
+
+.btn-primary {
+  background: #10b981;
+  color: #0f172a;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.12s ease;
+}
+
+.btn-primary:hover {
+  background: #34d399;
+  transform: translateY(-1px);
+}
+
+.log-wrapper {
+  background: rgba(30, 41, 59, 0.92);
+  border: 1px solid #334155;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.log-wrapper h3 {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+#battle-log {
+  list-style: none;
+  max-height: 160px;
+  overflow-y: auto;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+#battle-log li {
+  padding: 5px 0;
+  border-bottom: 1px solid #334155;
+  color: #cbd5e1;
+}
+
+#battle-log li:first-child {
+  color: #f8fafc;
+}
+
+/* Custom Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-card {
+  background: #1e293b;
+  padding: 28px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  border: 1px solid #38bdf8;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.modal-card p {
+  margin: 12px 0;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.modal-stats {
+  font-size: 0.88rem;
+  color: #7dd3fc !important;
+  margin-bottom: 20px !important;
+}
+
+/* Responsif untuk layar sempit */
+@media (max-width: 520px) {
+  .ocean-grid {
+    grid-template-columns: repeat(8, 36px);
+    grid-template-rows: repeat(8, 36px);
+    gap: 3px;
+  }
+
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fleet-status {
+    grid-template-columns: 1fr;
+  }
+}
