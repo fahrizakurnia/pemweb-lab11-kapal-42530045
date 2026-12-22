@@ -4,8 +4,10 @@
 - **NIM:** 42530045
 - **Mata Kuliah:** Pemrograman web
 - **Program Studi:** Teknologi Informasi
-- **Semester:** 3   
+- **Semester:** 3
+  
 Kredit & Sumber URL aset gambar
+
 Ship-player.png: https://www.flaticon.com/free-icon/battleship_6175144
 
 explossion.png: https://www.flaticon.com/free-icon/explosion_8019724
