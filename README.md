@@ -1,5 +1,5 @@
 - **Nama Permainan:** Game pertempuran kapal laut (naval combat) vs bot
-- **Repositori:** 
+- **Repositori:** https://github.com/fahrizakurnia/pemweb-lab11-kapal-42530045.git
 - **Nama:** Fahriza Kurnia Pratama Putra
 - **NIM:** 42530045
 - **Mata Kuliah:** Pemrograman web
